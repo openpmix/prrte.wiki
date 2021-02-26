@@ -46,7 +46,7 @@ bot:ibm:scale:42:test
    - Maximum: `37` nodes
  * **Scale Testing (Default)**: `bot:ibm:scale:test`
    - Enable scale functional testing with default number of "nodes"
-   - Default: `64` nodes
+   - Default: `67` nodes and `PRTE_MCA_routed_radix=12`
  * **Scale Testing (Adjustable)**: `bot:ibm:scale:#:test`
    - Enable scale functional testing with the specified number of "nodes"
    - Default: `0` (disabled)
