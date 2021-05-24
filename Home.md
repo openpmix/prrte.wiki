@@ -13,16 +13,22 @@ abbreviated "prte" (one "r", not two) for convenience.
 
 ===========================================================================
 
+
+
 Documentation Needing to be Written
------------------------------------
+
+===================================
+
 [prterun with personalities](https://github.com/openpmix/prrte/issues/931)
 
 [Variety of additional documentation items](https://github.com/openpmix/prrte/issues/830)
 
 [Improve documentation of "span" qualifier](https://github.com/openpmix/prrte/issues/674)
 
-Extensions
-----------
+Proposed Extensions
+
+===================
+
 [Prune the DVM](https://github.com/openpmix/prrte/issues/879)
 
 [Bootstrap Mode](https://github.com/openpmix/prrte/issues/878)
