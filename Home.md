@@ -13,80 +13,36 @@ abbreviated "prte" (one "r", not two) for convenience.
 
 ===========================================================================
 
-When submitting questions and problems, be sure to include as much
-extra information as possible.
+Documentation Needing to be Written
+-----------------------------------
+[prterun with personalities](https://github.com/openpmix/prrte/issues/931)
 
-     https://github.com/openpmix/prrte
+[Variety of additional documentation items](https://github.com/openpmix/prrte/issues/830)
 
-The best way to report bugs, send comments, or ask questions is to
-post them on the PRRTE GitHub issue tracker:
+[Improve documentation of "span" qualifier](https://github.com/openpmix/prrte/issues/674)
 
-     https://github.com/openpmix/prrte/issues
+Extensions
+----------
+[Prune the DVM](https://github.com/openpmix/prrte/issues/879)
 
-Thanks for your time.
+[Bootstrap Mode](https://github.com/openpmix/prrte/issues/878)
 
-===========================================================================
+[Reenable Singulariy support](https://github.com/openpmix/prrte/issues/875)
 
-General notes
--------------
+[Custom --help/--version per schizo personality](https://github.com/openpmix/prrte/issues/861)
 
-- Systems that have been tested are:
-  - Linux (various flavors/distros), 32 bit, with gcc
-  - Linux (various flavors/distros), 64 bit (x86), with gcc, Intel,
-    and Portland (*)
-  - OS X (10.7 and above), 32 and 64 bit (x86_64), with gcc (*)
+[Add IBM CSM support](https://github.com/openpmix/prrte/issues/804)
 
-- PRRTE has taken some steps towards Reproducible Builds
-  (https://reproducible-builds.org/).  Specifically, PRRTE's
-  "configure" and "make" process, by default, records the build date
-  and some system-specific information such as the hostname where PRRTE
-  was built and the username who built it.  If you desire a
-  Reproducible Build, set the $SOURCE_DATE_EPOCH, $USER and $HOSTNAME
-  environment variables before invoking "configure" and "make", and
-  PRRTE will use those values instead of invoking "whoami" and/or
-  "hostname", respectively.  See
-  https://reproducible-builds.org/docs/source-date-epoch/ for
-  information on the expected format and content of the
-  $SOURCE_DATE_EPOCH variable.
+[LSF provided affinity is not supported](https://github.com/openpmix/prrte/issues/791)
 
-===========================================================================
+[Add ordered pe-list option to mapper](https://github.com/openpmix/prrte/issues/696)
 
-Quick start
------------
+[Environment propagation per app context](https://github.com/openpmix/prrte/issues/607)
 
-In many cases, PRRTE can be built and installed by simply
-indicating the installation directory on the command line:
+[Support for SIGHUP in tools](https://github.com/openpmix/prrte/issues/404)
 
-$ tar xf prrte-<version>.tar.bz2
-$ cd prrte-<version>
-$ ./configure --prefix=<path> |& tee config.out
-...lots of output...
-$ make -j 8 |& tee make.out
-...lots of output...
-$ make install |& tee install.out
-...lots of output...
+[Extend IPv6 support](https://github.com/openpmix/prrte/issues/394)
 
-Note that there are many, many configuration options to the
-"./configure" step.  Some of them may be needed for your particular
-environmnet; see below for desciptions of the options available.
+[Support empty relative node specifier in rankfiles](https://github.com/openpmix/prrte/issues/807)
 
-If your installation prefix path is not writable by a regular user,
-you may need to use sudo or su to run the "make install" step.  For
-example:
-
-$ sudo make install |& tee install.out
-[sudo] password for jsquyres: <enter your password here>
-...lots of output...
-
-Finally, note that VPATH builds are fully supported.  For example:
-
-$ tar xf prrte-<version>.tar.bz2
-$ cd prrte-<version>
-$ mkdir build
-$ cd build
-$ ../configure --prefix=<path> |& tee config.out
-...etc.
-
-===========================================================================
-
-Make today a PRRTE day!
+[Make debugger examples more robust](https://github.com/openpmix/prrte/issues/910)
