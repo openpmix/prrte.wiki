@@ -5,55 +5,21 @@ All PRs are tested before they can be merged. Sometimes it is necessary to 're-t
 
 ## IBM CI Triggers
 
-#### IBM CI Compile and Run Triggers
+### IBM CI Fine Tuning
 
- * **IBM CI (GNU)**: `bot:ibm:gnu:retest` / `bot:ibm:scale:retest`
-   - Retest GNU compiler and OpenPMIx
-   - Compile and run test (functional level).
-     - Default: 10 nodes (adjustable via `bot:ibm:nodes:#:test`)
-   - Scale run option available
-     - Default: Disabled, but can be enabled with adjustment options.
- * **IBM CI (XL)**: `bot:ibm:xl:retest`
-   - Retest IBM XL compiler and OpenPMIx
-   - Compile and run test (functional level).
-     - Default: 2 nodes (adjustable via `bot:ibm:nodes:#:test`)
-   - Scale run - Disabled.
- * **IBM CI (PGI)**: `bot:ibm:pgi:retest`
-   - Retest PGI compiler and OpenPMIx
-   - Compile and run test (functional level).
-     - Default: 2 nodes (adjustable via `bot:ibm:nodes:#:test`)
-   - Scale run - Disabled.
- * **IBM CI (Open MPI GNU CI)**: `bot:ibm:ompi:retest`
-   - Retest GNU compiler and OpenPMIx - this runs the Open MPI GNU CI with this PR
-   - Compile and run test (functional level).
-     - Default: 10 nodes (adjustable via `bot:ibm:nodes:#:test`)
-   - Scale run - Disabled.
- * **IBM CI (Special Builds)**: `bot:ibm:builds:retest`
-   - Test a variety of supported, but not frequently exercised builds.
-   - This runs on a single node using the builds from [here](https://github.com/openpmix/pmix-tests/tree/master/ci-builds)
-
-
-#### IBM CI Scale Testing Adjustment Triggers
-
-Adjustment triggers for scale testing. Notice that they end with `:test` and not `:retest`. If you want to specify one of the below it must be in addition to the `bot:ibm:gnu:retest` trigger. For example:
-```
-bot:ibm:gnu:retest
-bot:ibm:nodes:11:test
-bot:ibm:scale:42:test
-```
-
- * **Functional Testing**: `bot:ibm:nodes:#:test`
-   - Number of "nodes" to use for functional testing.
-   - Default: `10` nodes
+ * `bot:ibm:retest` : Basic testing
+   - Triggers a parallel build with the following configurations:
+     - GNU Compiler on 5 nodes (adjustable via `bot:ibm:nodes:#:test`)
+     - XL Compiler on 3 nodes
+     - PGI Compiler on 3 nodes
+ * `bot:ibm:nodes:#:test` : Increase the number of nodes used for GNU Compiler test
+   - Must also specify `bot:ibm:retest`
+   - Default: `5` nodes
    - Minmum: `1` node
-   - Maximum: `37` nodes
- * **Scale Testing (Default)**: `bot:ibm:scale:test`
-   - Enable scale functional testing with default number of "nodes"
-   - Default: `67` nodes and `PRTE_MCA_routed_radix=12`
- * **Scale Testing (Adjustable)**: `bot:ibm:scale:#:test`
-   - Enable scale functional testing with the specified number of "nodes"
-   - Default: `0` (disabled)
-   - Minmum: `0` nodes (disabled)
-     - Special Value of `0` to disable scale testing
-   - Maximum: `160` nodes
+   - Maximum: `128` nodes
+ * `bot:ibm:ppn:#:test` : Define the number of processes-per-node to use during testing
+   - Must also specify `bot:ibm:retest`
+   - Default: `4`
+   - Minmum: `1`
+   - Maximum: `20`
 
