@@ -14,6 +14,11 @@ Note: There are some dependencies needed to build with LSF.
 
 2. Posix shmem. Can be found in librt on most distros.
 
+Example on DOE OLCF Summit:
+```
+shell$  configure --with-lsf=$LSF_LIBDIR/../.. --with-lsf-libdir=$LSF_LIBDIR LDFLAGS=/lib64/libnsl.so.2
+```
+
 After PRRTE is installed, you should see a component named "lsf":
 
 ```
@@ -21,5 +26,8 @@ shell$ prte_info | grep lsf
                  MCA ess: lsf (MCA v2.0, API v1.3, Component v1.3)
                  MCA ras: lsf (MCA v2.0, API v1.3, Component v1.3)
                  MCA plm: lsf (MCA v2.0, API v1.3, Component v1.3)
+```
 
 Specific frameworks and version numbers may vary, depending on your version of PRRTE.
+
+
